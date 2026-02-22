@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Nunito', 'Comic Sans MS', cursive, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF9F5 0%, #E0F7FA 50%, #FFF0F5 100%);
+  color: #5D4E6D;
+}
+
+/* 背景装饰 */
+.bg-decorations {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  opacity: 0.4;
+  animation: float 6s ease-in-out infinite;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF0F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #FFB5C5, #FF8FA3);
+  border-radius: 10px;
+}
+
+/* 卡片样式 */
+.card-cute {
+  @apply bg-white rounded-cute p-5 shadow-soft transition-all duration-300;
+}
+
+.card-cute:hover {
+  @apply shadow-cute-lg;
+  transform: translateY(-5px) rotate(1deg);
+}
+
+/* 标签样式 */
+.tag-travel {
+  @apply px-3 py-1 rounded-full text-sm font-semibold;
+  @apply bg-travel-pinkLight text-travel-pinkDark;
+}
+
+.tag-travel-blue {
+  @apply px-3 py-1 rounded-full text-sm font-semibold;
+  @apply bg-travel-blueLight text-travel-blueDark;
+}
+
+.tag-travel-green {
+  @apply px-3 py-1 rounded-full text-sm font-semibold;
+  @apply bg-travel-greenLight text-green-600;
+}
+
+.tag-travel-yellow {
+  @apply px-3 py-1 rounded-full text-sm font-semibold;
+  @apply bg-travel-yellow text-yellow-600;
+}
+
+/* 按钮样式 */
+.btn-travel {
+  @apply px-6 py-3 rounded-full font-bold transition-all duration-300;
+  @apply bg-gradient-to-r from-travel-pink to-travel-pinkDark text-white;
+  @apply hover:shadow-cute-lg hover:scale-105 active:scale-95;
+}
+
+.btn-travel-secondary {
+  @apply px-6 py-3 rounded-full font-bold transition-all duration-300;
+  @apply bg-gradient-to-r from-travel-blue to-travel-blueDark text-white;
+  @apply hover:shadow-cute hover:scale-105 active:scale-95;
+}
+
+/* 照片网格 */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.photo-grid .photo-item:nth-child(3n+1) {
+  grid-row: span 2;
+}
+
+/* 时间线 */
+.timeline-line {
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #FFB5C5, #87CEEB, #98FB98);
+  border-radius: 3px;
+}
+
+/* 地图标记 */
+.map-marker {
+  @apply absolute w-8 h-8 rounded-full flex items-center justify-center text-lg cursor-pointer;
+  @apply bg-travel-pink text-white shadow-cute;
+  @apply hover:scale-125 transition-transform;
+}
+
+/* 渐变文字 */
+.text-gradient-travel {
+  background: linear-gradient(135deg, #FF8FA3, #87CEEB, #98FB98);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 标题 */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Nunito', cursive;
+  font-weight: 700;
+}
+
+/* 动画定义 */
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.8); }
+}
+
+@keyframes twinkle-delayed {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(5deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(-5deg); }
+  50% { transform: translateY(-5px) rotate(5deg); }
+}
+
+.animate-twinkle {
+  animation: twinkle 1.5s ease-in-out infinite;
+}
+
+.animate-twinkle-delayed {
+  animation: twinkle-delayed 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
